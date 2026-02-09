@@ -1,130 +1,518 @@
-
-<html>
-    <head>
-        <title>Nukella Satish Resume</title>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Study Buddy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <style>
-    html,body,h1,h2,h3,h4,h5,h6 {font-family:  Arial}
+      :root {
+        color-scheme: light;
+        --bg: #f5f7fb;
+        --card: #ffffff;
+        --ink: #0f172a;
+        --muted: #5b657a;
+        --primary: #4f46e5;
+        --primary-dark: #3730a3;
+        --accent: #22c55e;
+        --border: #e2e8f0;
+        --shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Inter", system-ui, -apple-system, sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        line-height: 1.6;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        width: min(1140px, 92vw);
+        margin: 0 auto;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: rgba(245, 247, 251, 0.95);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 0;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-family: "Space Grotesk", sans-serif;
+        font-weight: 700;
+        font-size: 1.2rem;
+      }
+
+      .logo span {
+        background: var(--primary);
+        color: #fff;
+        padding: 6px 10px;
+        border-radius: 10px;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 24px;
+        font-weight: 500;
+        color: var(--muted);
+      }
+
+      .nav-links a:hover {
+        color: var(--primary);
+      }
+
+      .cta-button {
+        padding: 12px 20px;
+        border-radius: 999px;
+        background: var(--primary);
+        color: #fff;
+        font-weight: 600;
+        box-shadow: 0 10px 20px rgba(79, 70, 229, 0.2);
+      }
+
+      .hero {
+        padding: 80px 0 60px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 48px;
+        align-items: center;
+      }
+
+      .hero h1 {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(2.4rem, 3vw, 3.6rem);
+        line-height: 1.1;
+        margin-bottom: 20px;
+      }
+
+      .hero p {
+        font-size: 1.05rem;
+        color: var(--muted);
+        margin-bottom: 24px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+
+      .secondary-button {
+        padding: 12px 20px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        font-weight: 600;
+        color: var(--primary-dark);
+        background: #fff;
+      }
+
+      .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 16px;
+      }
+
+      .stat {
+        background: var(--card);
+        padding: 16px;
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+      }
+
+      .stat strong {
+        font-size: 1.4rem;
+        display: block;
+      }
+
+      .hero-card {
+        background: var(--card);
+        padding: 28px;
+        border-radius: 24px;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: rgba(79, 70, 229, 0.1);
+        color: var(--primary);
+        font-weight: 600;
+        font-size: 0.85rem;
+        margin-bottom: 16px;
+      }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 24px;
+      }
+
+      section {
+        padding: 70px 0;
+      }
+
+      .section-title {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 2rem;
+        margin-bottom: 14px;
+      }
+
+      .section-subtitle {
+        color: var(--muted);
+        margin-bottom: 32px;
+      }
+
+      .feature-card {
+        background: var(--card);
+        padding: 22px;
+        border-radius: 20px;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+      }
+
+      .feature-card h3 {
+        margin-bottom: 10px;
+        font-size: 1.1rem;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: rgba(34, 197, 94, 0.12);
+        color: #15803d;
+        font-weight: 600;
+        font-size: 0.8rem;
+        margin-bottom: 12px;
+      }
+
+      .highlight {
+        background: linear-gradient(135deg, rgba(79, 70, 229, 0.1), rgba(34, 197, 94, 0.08));
+        border-radius: 28px;
+        padding: 40px;
+        border: 1px solid rgba(79, 70, 229, 0.2);
+        display: grid;
+        gap: 24px;
+      }
+
+      .highlight ul {
+        list-style: none;
+        display: grid;
+        gap: 12px;
+      }
+
+      .highlight li {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+      }
+
+      .highlight li span {
+        font-size: 1.1rem;
+      }
+
+      .cta {
+        text-align: center;
+      }
+
+      .cta h2 {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 2.4rem;
+        margin-bottom: 14px;
+      }
+
+      .footer {
+        padding: 40px 0;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        text-align: center;
+      }
+
+      @media (max-width: 720px) {
+        .nav-links {
+          display: none;
+        }
+
+        .hero {
+          padding-top: 50px;
+        }
+      }
     </style>
-    </head><body class="w3-light-teal">
-      <body bgcolor="teal" style=margin-right=25%></body>
-    
-    <!-- Page Container -->
-    <div class="w3-content w3-margin-top" style="max-width:1450px;">
-    
-      <!-- The Grid -->
-      <div class="w3-row-padding">
-      
-        
-    
-        <!-- Left Column -->
-  
-        
-        <div class="w3-twothird">
-          <div class="w3-container w3-card w3-blue w3-margin-bottom">
-            <h2 class="w3-text-aqua w3-padding-16"><i class="fa fa-certificate fa-fw w3-margin-right w3-xxlarge w3-text-black"><B></i>ACHIEVEMENTS</h2></B>
-            <div class="w3-container">
-              <p><i class="w3-text-teal fa-fw w3-margin-right w3-xxmedium w3-text-white"></i><b>Received cerficate from python training at IEEE</b> </p>
-              <hr>
-            </div>
-        
-            
-          </div><br>
-          <div class="w3-container w3-card w3-blue">
-            <h2 class="w3-text-aqua w3-padding-16"><i class="fa fa-certificate fa-fw w3-margin-right w3-xxlarge w3-text-black"><b></i>EDUCATION</h2></b>
-            <div class="w3-container">
-              <h5 class=><b>Sanjeev College of Arts & Sciences</b></h5>
-              <h6 class="w3-text-black"><i class="fa fa-calendar fa-fw w3-margin-right"></i>2020-2023</h6>
-              <p>Bachelors of  Computer Applications</p>
-              <hr>
-            </div>
-            <div class="w3-container">
-              <h5 class=<b>Pragati Junior College</b></h5>
-              <h6 class="w3-text-black"><i class="fa fa-calendar fa-fw w3-margin-right"></i>2018-2020</h6>
-              <p>Intermediate - M.P.C</p>
-              <hr>
-            </div>
-            <div class="w3-container">
-              <h5 class=><b>ZPP Boys High School</b></h5>
-              <h6 class="w3-text-black"><i class="fa fa-calendar fa-fw w3-margin-right"></i>2017-2018</h6>
-              <p>S.S.C</p><br>
-            </div>
-          </div>
-         
-    
-        <!-- End left Column -->
-        </div>
-        <!-- Right Column -->
-        <div class="w3-third">
-        
-            <div class="w3-white w3-text-black w3-card-4">
-              <div class="w3-display-container">
-                <img src="satish.jpg" class="w3-square" style="width:100%" alt="Avatar">
-                <div class="w3-display-center w3-container w3-text-black">
-    
-                </div>
-              </div>
-              <div><h4><b>NUKELLA SATISH</b></h4>
-                </div>
-              <div class="w3-container">
-                <p><i class="fa fa-briefcase fa-fw w3-margin-right w3-large w3-text-American rose"></i>Under-Graduate</p>
-                <p><i class="fa fa-home fa-fw w3-margin-right w3-large w3-text-black"></i>Kakinada,Andhra Pradesh</p>
-                <p><i class="fa fa-envelope fa-fw w3-margin-right w3-large w3-text-black"></i>satishnukella2001@gmail.com</p>
-                <p><i class="fa fa-phone fa-fw w3-margin-right w3-large w3-text-olive"></i>6301634198</p>
-                <hr>
-      
-                <p class="w3-large"><b><i class="fa fa-asterisk fa-fw w3-margin-right w3-text-black"></i>Skills</b></p>
-                <p>windows 7,8,9</p>
-                <div class="w3-light-grey w3-round-xlarge w3-small">
-                  <div class="w3-container w3-center w3-round-xlarge w3-blue" style="width:90%">90%</div>
-                </div>
-                
-                <p>Python</p>
-                <div class="w3-light-grey w3-round-xlarge w3-small">
-                  <div class="w3-container w3-center w3-round-xlarge w3-blue" style="width:75%">50%</div>
-                </div>
-                <p>C</p>
-                <div class="w3-light-grey w3-round-xlarge w3-small">
-                  <div class="w3-container w3-center w3-round-xlarge w3-blue" style="width:50%">80%</div>
-                </div>
-                <br>
-      
-                <p class="w3-large w3-text-theme"><b><i class="fa fa-globe fa-fw w3-margin-right w3-text-black"></i>Languages</b></p>
-                <p>Telugu</p>
-                <div class="w3-teal w3-round-xlarge">
-                  <div class="w3-round-xlarge w3-blue" style="height:24px;width:100%"></div>
-                </div>
-                <p>English</p>
-                <div class="w3-light-grey w3-round-xlarge">
-                  <div class="w3-round-xlarge w3-blue" style="height:24px;width: 85%"></div>
-                </div>
-                
-                <br>
-              </div>
-            </div><br>
-      
-          <!-- End Right Column -->
-          </div>
-        
-      <!-- End Grid -->
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <div class="logo"><span>AI</span>Study Buddy</div>
+        <nav class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#personalized">Personalized AI</a>
+          <a href="#analytics">Analytics</a>
+          <a href="#teachers">Teachers</a>
+        </nav>
+        <a class="cta-button" href="#get-started">Get Early Access</a>
       </div>
-      
-      <!-- End Page Container -->
-    </div>
-    
-    <footer class="w3-container w3-black w3-center w3-margin-top">
-      <p><b>CONTACT ME</b></p>
-        <a href="mailto:satishnukella2001@gmail.com"><i class="fa fa-envelope fa-fw w3-margin-right w3-large w3-text-blue"></i></a></li>
-        <a href="tel:+916301634198"> <i class="fa fa-phone fa-fw w3-margin-right w3-large w3-text-blue"></i></a></li>
-        <a href="https://www.linkedin.com/in/satish-nukella-90a4aa258" target="_blank"><i class="fa fa-linkedin fa-fw w3-margin-right w3-large w3-text-blue"></i></a></li>
-        <a href="https://instagram.com/_mr_satish___?igshid=YzgyMTM2MGM="> <i class="fa fa-instagram w3-margin-right w3-large w3-text-blue"></i></a></li>
-        <p>                       </p>
+    </header>
+
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill">Next-gen AI learning companion</div>
+          <h1>Design your ultimate AI Study Buddy platform.</h1>
+          <p>
+            Build a personalized, multilingual learning experience that adapts to every learner. From
+            adaptive practice and voice learning to analytics dashboards and exam prediction, the
+            platform gives students, teachers, and admins the tools they need to succeed.
+          </p>
+          <div class="hero-actions">
+            <a class="cta-button" href="#get-started">Launch the demo</a>
+            <a class="secondary-button" href="#features">Explore features</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>15+</strong>
+              <span>Core AI modules</span>
+            </div>
+            <div class="stat">
+              <strong>40%</strong>
+              <span>Faster revision cycle</span>
+            </div>
+            <div class="stat">
+              <strong>24/7</strong>
+              <span>Study buddy support</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h3>Today’s learning flow</h3>
+          <p class="section-subtitle">
+            AI orchestrates topic explanation, adaptive practice, mock tests, and feedback so every
+            student gets a personalized syllabus.
+          </p>
+          <div class="feature-grid">
+            <div class="feature-card">
+              <div class="tag">Adaptive</div>
+              <h3>Learning Engine</h3>
+              <p>Difficulty adjusts using accuracy, response time, and concept strength.</p>
+            </div>
+            <div class="feature-card">
+              <div class="tag">Predictive</div>
+              <h3>Exam Predictor</h3>
+              <p>Highlights high-probability questions from previous-year patterns.</p>
+            </div>
+            <div class="feature-card">
+              <div class="tag">Voice AI</div>
+              <h3>Hands-free Doubts</h3>
+              <p>Ask and listen in natural speech for accessible learning.</p>
+            </div>
+            <div class="feature-card">
+              <div class="tag">Analytics</div>
+              <h3>Progress Insights</h3>
+              <p>Visual mastery graphs, time-spent reports, and growth trends.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <h2 class="section-title">Core AI capabilities</h2>
+        <p class="section-subtitle">
+          Each feature is crafted to make learning personal, measurable, and motivating.
+        </p>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="tag">Personalized</div>
+            <h3>Adaptive Learning Engine</h3>
+            <p>Balances MCQ performance with response time to serve easier explanations or advanced problems.</p>
+          </div>
+          <div class="feature-card">
+            <div class="tag">Insights</div>
+            <h3>Learning Analytics Dashboard</h3>
+            <p>Tracks mastery %, weak and strong topics, time spent, and improvement graphs.</p>
+          </div>
+          <div class="feature-card">
+            <div class="tag">Predictive</div>
+            <h3>Smart Exam Predictor</h3>
+            <p>Uses previous-year questions and uploaded syllabus to surface high-probability units.</p>
+          </div>
+          <div class="feature-card">
+            <div class="tag">Evaluated</div>
+            <h3>AI Mock Tests</h3>
+            <p>Full-length timed tests with auto-evaluation, rank estimation, and time management insights.</p>
+          </div>
+          <div class="feature-card">
+            <div class="tag">Voice</div>
+            <h3>Voice-Based Learning</h3>
+            <p>Students ask doubts by voice and receive spoken answers in real time.</p>
+          </div>
+          <div class="feature-card">
+            <div class="tag">Visual</div>
+            <h3>Video Explanation Generator</h3>
+            <p>Turns text into animated lessons with narration, diagrams, and key highlights.</p>
+          </div>
+          <div class="feature-card">
+            <div class="tag">Graph AI</div>
+            <h3>Concept Dependency Graph</h3>
+            <p>Shows what to study first and how concepts like DBMS keys connect.</p>
+          </div>
+          <div class="feature-card">
+            <div class="tag">Memory</div>
+            <h3>Spaced Revision System</h3>
+            <p>Schedules revision using the forgetting curve and performance signals.</p>
+          </div>
+          <div class="feature-card">
+            <div class="tag">NLP</div>
+            <h3>Answer Evaluation</h3>
+            <p>Grades descriptive answers on clarity, keywords, and structure.</p>
+          </div>
+          <div class="feature-card">
+            <div class="tag">Gamified</div>
+            <h3>Motivation Layer</h3>
+            <p>XP points, streaks, badges, and leaderboards keep learners engaged.</p>
+          </div>
+          <div class="feature-card">
+            <div class="tag">Multilingual</div>
+            <h3>Localized Learning</h3>
+            <p>Explanations in English, Hindi, and regional languages with local examples.</p>
+          </div>
+          <div class="feature-card">
+            <div class="tag">Ethics</div>
+            <h3>Security & Integrity</h3>
+            <p>Encrypted data, AI transparency, and anti-cheating guardrails built in.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="personalized">
+      <div class="container highlight">
+        <div>
+          <h2 class="section-title">Personalized study flows for every learner</h2>
+          <p class="section-subtitle">
+            AI explains topics at the right difficulty, generates exam-ready notes, and builds daily
+            revision plans aligned to the student’s exam calendar.
+          </p>
+        </div>
+        <ul>
+          <li><span>🧠</span> AI topic explainer with easy, medium, and advanced modes.</li>
+          <li><span>📘</span> Notes generator from topics or uploaded PDFs with downloadable summaries.</li>
+          <li><span>❓</span> MCQ, short, long, and viva question generators with sample answers.</li>
+          <li><span>📝</span> Exam revision mode that creates daily plans and last-day cheat sheets.</li>
+          <li><span>💬</span> Study-buddy chatbot for instant doubts and practice questions.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="analytics">
+      <div class="container">
+        <h2 class="section-title">Analytics for students and teachers</h2>
+        <p class="section-subtitle">
+          Track progress, identify weak areas, and use AI recommendations to focus on the next best
+          topic.
+        </p>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="tag">Student</div>
+            <h3>Progress Tracker</h3>
+            <p>Visual progress bars, mastered topics, weak areas, and test attempts.</p>
+          </div>
+          <div class="feature-card">
+            <div class="tag">Teacher</div>
+            <h3>Optional Teacher Portal</h3>
+            <p>Upload syllabus, assign tests, monitor cohorts, and view analytics in one place.</p>
+          </div>
+          <div class="feature-card">
+            <div class="tag">Wellness</div>
+            <h3>Emotional & Stress Detection</h3>
+            <p>Detects burnout signals and suggests breaks, motivation, or easier tasks.</p>
+          </div>
+          <div class="feature-card">
+            <div class="tag">Recommendations</div>
+            <h3>AI Recommendation Engine</h3>
+            <p>Suggests next topics, practice sets, and revision schedules automatically.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="teachers">
+      <div class="container highlight">
+        <div>
+          <h2 class="section-title">Teacher + Admin control center</h2>
+          <p class="section-subtitle">
+            Enterprise-grade administration with user management, AI usage limits, and content
+            moderation built in.
+          </p>
+        </div>
+        <ul>
+          <li><span>🧑‍🏫</span> Manage students, upload syllabi, and assign tests.</li>
+          <li><span>🔐</span> Control AI usage, protect data, and ensure academic integrity.</li>
+          <li><span>🔔</span> Automate study reminders via WhatsApp or email.</li>
+          <li><span>🌍</span> Roll out multilingual learning with localized examples.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="get-started" class="cta">
+      <div class="container">
+        <h2>Ready to launch your AI Study Buddy?</h2>
+        <p class="section-subtitle">
+          Design your MVP with adaptive learning, smart analytics, and gamified motivation from day
+          one.
+        </p>
+        <a class="cta-button" href="#">Book a strategy call</a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <p>AI Study Buddy &copy; 2024. Personalized learning, powered by responsible AI.</p>
+      </div>
     </footer>
-
-
-    </body>
-    </html>
+  </body>
+</html>
